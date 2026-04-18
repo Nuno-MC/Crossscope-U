@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1837815_crosssco.CrossScopeAnalyzer</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Analyzes update sets to detect cross-scope changes and determine if approval is required</description>
+        <mobile_callable>false</mobile_callable>
+        <name>CrossScopeAnalyzer</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[import { gs, GlideRecord } from '@servicenow/glide'
+
+var CrossScopeAnalyzer = Class.create();
+CrossScopeAnalyzer.prototype = {
+    initialize: function() {},
+
+    /**
+     * Analyzes an update set to detect cross-scope changes
+     * @param {string} updateSetSysId - The sys_id of the update set to analyze
+     * @return {Object} Analysis result object
+     */
+    analyzeUpdateSet: function(updateSetSysId) {
+        var result = {
+            hasCrossScope: false,
+            affectedScopes: [],
+            details: [],
+            requiresApproval: false
+        };
+
+        if (!updateSetSysId) {
+            return result;
+        }
+
+        // Get the update set record
+        var updateSetGr = new GlideRecord('sys_update_set');
+        if (!updateSetGr.get(updateSetSysId)) {
+            gs.warn('CrossScopeAnalyzer: Update set not found: ' + updateSetSysId);
+            return result;
+        }
+
+        var updateSetScope = updateSetGr.getValue('application') || 'global';
+
+        // Analyze sys_update_xml records in this update set
+        var updateXmlGr = new GlideRecord('sys_update_xml');
+        updateXmlGr.addQuery('update_set', updateSetSysId);
+        updateXmlGr.query();
+
+        while (updateXmlGr.next()) {
+            var tableName = updateXmlGr.getValue('table');
+            var targetSysId = updateXmlGr.getValue('target_name');
+
+            if (tableName && targetSysId) {
+                var crossScopeInfo = this._checkRecordScope(tableName, targetSysId, updateSetScope);
+                if (crossScopeInfo.isCrossScope) {
+                    result.hasCrossScope = true;
+                    result.requiresApproval = true;
+                    
+                    if (result.affectedScopes.indexOf(crossScopeInfo.recordScope) === -1) {
+                        result.affectedScopes.push(crossScopeInfo.recordScope);
+                    }
+                    
+                    result.details.push({
+                        table: tableName,
+                        record: targetSysId,
+                        recordScope: crossScopeInfo.recordScope,
+                        updateSetScope: updateSetScope,
+                        action: updateXmlGr.getValue('action')
+                    });
+                }
+            }
+        }
+
+        return result;
+    },
+
+    /**
+     * Checks if a record belongs to a different scope than the update set
+     * @param {string} tableName - The table name
+     * @param {string} recordSysId - The record sys_id
+     * @param {string} updateSetScope - The update set's scope
+     * @return {Object} Scope check result
+     */
+    _checkRecordScope: function(tableName, recordSysId, updateSetScope) {
+        var result = {
+            isCrossScope: false,
+            recordScope: 'unknown'
+        };
+
+        try {
+            var recordGr = new GlideRecord(tableName);
+            if (recordGr.get(recordSysId)) {
+                // Check if the table has a scope field (sys_scope)
+                if (recordGr.isValidField('sys_scope')) {
+                    var recordScopeRef = recordGr.getValue('sys_scope');
+                    if (recordScopeRef) {
+                        var scopeGr = new GlideRecord('sys_scope');
+                        if (scopeGr.get(recordScopeRef)) {
+                            result.recordScope = scopeGr.getValue('scope');
+                        }
+                    } else {
+                        result.recordScope = 'global';
+                    }
+                } else {
+                    result.recordScope = 'global';
+                }
+
+                // Compare scopes
+                result.isCrossScope = (result.recordScope !== updateSetScope);
+            }
+        } catch (e) {
+            gs.error('CrossScopeAnalyzer: Error checking record scope: ' + e.message);
+        }
+
+        return result;
+    },
+
+    /**
+     * Creates or updates a tracker record for the update set
+     * @param {string} updateSetSysId - The update set sys_id
+     * @param {Object} analysisResult - The analysis result
+     */
+    createOrUpdateTracker: function(updateSetSysId, analysisResult) {
+        var trackerGr = new GlideRecord('x_1837815_crosssco_update_set_tracker');
+        trackerGr.addQuery('update_set', updateSetSysId);
+        trackerGr.query();
+
+        if (!trackerGr.next()) {
+            trackerGr.initialize();
+            trackerGr.setValue('update_set', updateSetSysId);
+        }
+
+        trackerGr.setValue('has_cross_scope_changes', analysisResult.hasCrossScope);
+        trackerGr.setValue('affected_scopes', analysisResult.affectedScopes.join(', '));
+        trackerGr.setValue('approval_required', analysisResult.requiresApproval);
+        trackerGr.setValue('analysis_completed', true);
+        trackerGr.setValue('analysis_date', gs.nowDateTime());
+        
+        var detailsText = this._formatAnalysisDetails(analysisResult.details);
+        trackerGr.setValue('cross_scope_details', detailsText);
+
+        if (trackerGr.isNewRecord()) {
+            trackerGr.insert();
+        } else {
+            trackerGr.update();
+        }
+    },
+
+    /**
+     * Formats the analysis details into readable text
+     * @param {Array} details - Array of detail objects
+     * @return {string} Formatted details
+     */
+    _formatAnalysisDetails: function(details) {
+        if (!details || details.length === 0) {
+            return 'No cross-scope changes detected.';
+        }
+
+        var formatted = 'Cross-scope changes detected:\n\n';
+        for (var i = 0; i < details.length; i++) {
+            var detail = details[i];
+            formatted += '• Table: ' + detail.table + 
+                        '\n  Record: ' + detail.record +
+                        '\n  Record Scope: ' + detail.recordScope +
+                        '\n  Update Set Scope: ' + detail.updateSetScope +
+                        '\n  Action: ' + detail.action + '\n\n';
+        }
+
+        return formatted;
+    },
+
+    type: 'CrossScopeAnalyzer'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-12 15:24:02</sys_created_on>
+        <sys_id>8a92e6a3f18c4661a8ffd685799a8b97</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CrossScopeAnalyzer</sys_name>
+        <sys_package display_value="Crossscope U" source="x_1837815_crosssco">717a7383839272100f31c670ceaad353</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Crossscope U">717a7383839272100f31c670ceaad353</sys_scope>
+        <sys_update_name>sys_script_include_8a92e6a3f18c4661a8ffd685799a8b97</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-12 15:24:02</sys_updated_on>
+    </sys_script_include>
+</record_update>

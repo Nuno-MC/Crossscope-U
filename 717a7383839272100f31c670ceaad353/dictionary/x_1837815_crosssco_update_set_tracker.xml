@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="7abbbf43839272100f31c670ceaad388" label="Cross-Scope Update Set Tracker" max_length="40" name="x_1837815_crosssco_update_set_tracker" type="collection">
+        <element label="Approval Required" max_length="40" name="approval_required" type="boolean"/>
+        <element label="Analysis Completed" max_length="40" name="analysis_completed" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" label="Justification" max_length="4000" name="justification" type="string"/>
+        <element label="Approved" max_length="40" name="approved" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" label="Analysis Date" max_length="40" name="analysis_date" type="glide_date_time"/>
+        <element label="Has Cross-Scope Changes" max_length="40" name="has_cross_scope_changes" type="boolean"/>
+        <element attributes="encode_utf8=false" label="Approved By" max_length="32" name="approved_by" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Cross-Scope Details" max_length="4000" name="cross_scope_details" type="string"/>
+        <element attributes="encode_utf8=false" display="true" label="Update Set" mandatory="true" max_length="32" name="update_set" reference="sys_update_set" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Affected Scopes" max_length="1000" name="affected_scopes" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Approved On" max_length="40" name="approved_on" type="glide_date_time"/>
+        <index name="index">
+            <element name="approved_by"/>
+        </index>
+        <index name="index2">
+            <element name="update_set"/>
+        </index>
+    </element>
+</database>

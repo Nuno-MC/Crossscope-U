@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[{
+  "name": "x-1837815-crossscope-u",
+  "version": "1.0.0",
+  "description": "[BUILD AGENT GENERATED]:  An application to monitor and track update sets that modify records from other scopes, requiring approval and justification for cross-scope changes",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "now-sdk build",
+    "deploy": "now-sdk install",
+    "transform": "now-sdk transform",
+    "types": "now-sdk dependencies"
+  },
+  "devDependencies": {
+    "@servicenow/sdk": "4.1.1",
+    "@servicenow/glide": "26.0.1",
+    "eslint": "8.50.0",
+    "@servicenow/eslint-plugin-sdk-app-plugin": "4.1.1"
+  }
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_1837815_crosssco/x-1837815-crossscope-u/1.0.0/package.json</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-12 15:24:02</sys_created_on>
+        <sys_id>790fc786e8c94fa7ba6d6975281e806c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1837815_crosssco/x-1837815-crossscope-u/1.0.0/package.json</sys_name>
+        <sys_package display_value="Crossscope U" source="x_1837815_crosssco">717a7383839272100f31c670ceaad353</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Crossscope U">717a7383839272100f31c670ceaad353</sys_scope>
+        <sys_update_name>sys_module_790fc786e8c94fa7ba6d6975281e806c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-12 15:24:02</sys_updated_on>
+    </sys_module>
+</record_update>

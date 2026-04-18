@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_list parent="" relationship="" sys_domain="global" table="x_1837815_crosssco_update_set_tracker" version="2" view="cross_scope_tracker_default">
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>update_set</element>
+            <list_id display_value="x_1837815_crosssco_update_set_tracker" element="NULL" name="x_1837815_crosssco_update_set_tracker" parent="NULL" relationship="NULL" sys_domain="global" view="3b9bf4fffba843a1a3133931b7235535">ba681cc218d04d8089755e42d4e42c5a</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>0</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-01-12 15:24:03</sys_created_on>
+            <sys_id>89584bd2b07444648308d33c40042324</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-01-12 15:24:03</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>has_cross_scope_changes</element>
+            <list_id display_value="x_1837815_crosssco_update_set_tracker" element="NULL" name="x_1837815_crosssco_update_set_tracker" parent="NULL" relationship="NULL" sys_domain="global" view="3b9bf4fffba843a1a3133931b7235535">ba681cc218d04d8089755e42d4e42c5a</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>1</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-01-12 15:24:03</sys_created_on>
+            <sys_id>c5c90ae7ca3a46fbb64e406dce261ddc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-01-12 15:24:03</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>affected_scopes</element>
+            <list_id display_value="x_1837815_crosssco_update_set_tracker" element="NULL" name="x_1837815_crosssco_update_set_tracker" parent="NULL" relationship="NULL" sys_domain="global" view="3b9bf4fffba843a1a3133931b7235535">ba681cc218d04d8089755e42d4e42c5a</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>2</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-01-12 15:24:03</sys_created_on>
+            <sys_id>f33963ab0dea438bb7222fba98623a7a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-01-12 15:24:03</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>approval_required</element>
+            <list_id display_value="x_1837815_crosssco_update_set_tracker" element="NULL" name="x_1837815_crosssco_update_set_tracker" parent="NULL" relationship="NULL" sys_domain="global" view="3b9bf4fffba843a1a3133931b7235535">ba681cc218d04d8089755e42d4e42c5a</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>3</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-01-12 15:24:03</sys_created_on>
+            <sys_id>5649b3b0fe1b4e2cac611e180dae4633</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-01-12 15:24:03</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>approved</element>
+            <list_id display_value="x_1837815_crosssco_update_set_tracker" element="NULL" name="x_1837815_crosssco_update_set_tracker" parent="NULL" relationship="NULL" sys_domain="global" view="3b9bf4fffba843a1a3133931b7235535">ba681cc218d04d8089755e42d4e42c5a</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>4</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-01-12 15:24:03</sys_created_on>
+            <sys_id>d34a09ea26124a6e9a7644b5b3f6cf94</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-01-12 15:24:03</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>analysis_date</element>
+            <list_id display_value="x_1837815_crosssco_update_set_tracker" element="NULL" name="x_1837815_crosssco_update_set_tracker" parent="NULL" relationship="NULL" sys_domain="global" view="3b9bf4fffba843a1a3133931b7235535">ba681cc218d04d8089755e42d4e42c5a</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>5</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-01-12 15:24:03</sys_created_on>
+            <sys_id>397391b9dcd4422285d754f2189f11f4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-01-12 15:24:03</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element/>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <name>x_1837815_crosssco_update_set_tracker</name>
+            <parent/>
+            <position/>
+            <relationship/>
+            <sum>false</sum>
+            <sys_class_name>sys_ui_list</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-01-12 15:24:03</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>ba681cc218d04d8089755e42d4e42c5a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1837815_crosssco_update_set_tracker</sys_name>
+            <sys_package display_value="Crossscope U" source="x_1837815_crosssco">717a7383839272100f31c670ceaad353</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Crossscope U">717a7383839272100f31c670ceaad353</sys_scope>
+            <sys_update_name>sys_ui_list_x_1837815_crosssco_update_set_tracker_cross_scope_tracker_default</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-01-12 15:24:03</sys_updated_on>
+            <sys_user/>
+            <view display_value="Cross-Scope Tracker Default View" name="cross_scope_tracker_default">3b9bf4fffba843a1a3133931b7235535</view>
+            <view_name/>
+        </sys_ui_list>
+    </sys_ui_list>
+</record_update>
